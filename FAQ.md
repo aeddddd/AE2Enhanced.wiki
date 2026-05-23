@@ -3,42 +3,27 @@
 ## General
 
 **Q: Is AE2Enhanced compatible with standard AE2?**
-No. It requires **AE2-UEL v0.56.7+**. It will crash on startup with standard AE2.
+Not tested, probably incompatible. Requires **AE2-UEL v0.56.7+**.
 
 **Q: Can I use it on a server?**
 Yes. Required on both client and server.
 
-## Omni Terminal
-
-**Q: Why does my terminal close randomly?**
-Three causes:
-1. Out of wireless range — move closer to your access point.
-2. No power — ensure your network has energy.
-3. Using ae2fc with an old AE2Enhanced version — update to 1.4.4+.
-
-**Q: How do I use it in a Baubles slot?**
-Equip it in a trinket slot and press **Shift+E** to open from anywhere.
-
-**Q: JEI search sync does not work.**
-The default key is **F**. Check Options → Controls → Key Binds for conflicts.
-
-**Q: Can I encode 81-input processing patterns?**
-Yes. Switch to Processing Mode in the Omni Terminal.
-
-**Q: What happens if I put an encoded pattern in the output slot?**
-It auto-loads the pattern's inputs, outputs, and mode back into the grid. Useful for editing.
-
-**Q: Why do my search settings reset on restart?**
-`SEARCH_MODE` and `TERMINAL_STYLE` are global AE2 settings, not per-terminal. Change them in the AE2 config.
-
 ## Assembly Hub
 
-**Q: Why is my hub not crafting?**
-Check:
-1. Valid multiblock structure (use Smart Wrench).
-2. Connected to ME network.
-3. Using **crafting-mode patterns** (not processing-mode).
-4. Chunk-loaded.
+**Q: Why can't parallel crafting be applied correctly in some cases?**
+Due to the complexity of different modpacks, please open an issue and I will prioritize the fix.
+
+**Q: Abnormal behavior when crafting near Long.MAX_VALUE?**
+Limited by AE2-UEL's architecture.
+
+**Q: Very slow calculation for catalyst-type recipes?**
+Limited by AE2-UEL's architecture. Optimization will be considered later.
+
+**Q: Duplicate-type recipes only yield half the ordered amount?**
+Duplicate-type recipes are a special case of catalyst-type recipes and have not been specially adapted.
+
+**Q: Recipes with tools cannot recognize tools as catalysts?**
+This is not possible in AE2-UEL itself. Optimization will be considered later.
 
 **Q: How do I auto-upload patterns?**
 Install an **Auto-Upload Upgrade** in the hub.
@@ -46,45 +31,41 @@ Install an **Auto-Upload Upgrade** in the hub.
 ## Wireless Channel
 
 **Q: Can I connect across dimensions?**
-Yes, if `crossDimension` is true in config (default). Uses more power.
+Yes, if `crossDimension` is true in config (default).
 
 **Q: Receiver card not working?**
 Make sure:
 1. The card is bound (insert into transmitter GUI first).
-2. The transmitter is chunk-loaded.
-3. You are within range.
+2. The transmitter chunk is loaded.
 
 ## Stocking Bus
 
-**Q: Not maintaining correct amount?**
+**Q: Not working?**
 Check:
 1. Target container's I/O sides are correct.
-2. Filter slot is not a ghost item (middle-click, enter 0 to clear).
-3. Add Speed Cards if dealing with large inventories.
-
-**Q: Outputs empty buckets?**
-Update to AE2Enhanced 1.4.4. This was fixed in that version.
+2. Relevant storage support addon mod is installed.
+3. If neither works, open an issue.
 
 ## Hyperdimensional Storage
 
-**Q: Can I disable async I/O?**
-Yes. Set `asyncIO = false` in config. Writes become synchronous — no data-loss window, but possible lag.
+**Q: Is there a capacity limit?**
+Mathematically yes, the limit is `2^Int.MAX_VALUE approx 2^2^31`. In practice, unreachable under normal gameplay.
+
+**Q: I need support for other storage types.**
+First, this type needs an existing AE storage addon (e.g., gas - MEKEng). Then open an issue and I will consider adaptation.
 
 **Q: Where are the files?**
-`<world>/ae2enhanced/storage/`. One JSON file per item type.
+`<world>/ae2enhanced/storage/`. Each multiblock corresponds to one dat file.
 
 ## Black Hole Crafting
 
-**Q: Is the singularity consumed?**
-Yes for Singularity Consumption Recipes. No for Stable Recipes (use a Stabilized Singularity).
+**Q: Is there an input limit when using CraftTweaker?**
+Recommended input item types <= `5`. Input quantity is not limited. You can even create a recipe combining one million cobblestones (if your computer can handle that many dropped items).
 
-**Q: No output after ritual?**
-The event horizon lasts 30 seconds by default. Place items near it during that window.
+**Q: The ritual-created mini black hole is not crafting?**
+The event horizon lasts 300 seconds by default, and the mini black hole needs to be right-clicked to start crafting (will complete all feasible recipes at once).
 
 ## Performance
 
 **Q: FPS drops when opening terminal?**
-Use SMALL mode instead of TALL. TALL renders more slots.
-
-**Q: TPS drops with many Stocking Buses?**
-Spread buses across chunks and add Speed Cards.
+Use SMALL mode instead of TALL. TALL renders more slots. Some optimizations have already been applied to the terminal.
